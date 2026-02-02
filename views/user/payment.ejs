@@ -1,0 +1,122 @@
+<%- include('../layout/header', { user }) %>
+
+<div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+  <h2 class="text-2xl font-semibold mb-6">Pembayaran Pesanan</h2>
+
+  <div class="bg-gray-50 p-4 rounded mb-6">
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-sm text-gray-600">Destinasi</p>
+        <p class="font-semibold"><%= booking.Destination.name %></p>
+      </div>
+      <div>
+        <p class="text-sm text-gray-600">Lokasi</p>
+        <p class="font-semibold"><%= booking.Destination.location %></p>
+      </div>
+      <div>
+        <p class="text-sm text-gray-600">Jumlah</p>
+        <p class="font-semibold">Rp <%= booking.amount.toLocaleString('id-ID') %></p>
+      </div>
+      <div>
+        <p class="text-sm text-gray-600">Status Pembayaran</p>
+        <p class="font-semibold">
+          <% if (booking.paymentStatus === 'pending') { %>
+            <span class="px-2 py-1 rounded text-sm bg-yellow-200 text-yellow-800">Menunggu</span>
+          <% } else if (booking.paymentStatus === 'completed') { %>
+            <span class="px-2 py-1 rounded text-sm bg-green-200 text-green-800">Berhasil</span>
+          <% } else { %>
+            <span class="px-2 py-1 rounded text-sm bg-red-200 text-red-800">Gagal</span>
+          <% } %>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <% if (booking.paymentStatus === 'pending') { %>
+    <div class="mb-6">
+      <h3 class="text-lg font-semibold mb-4">Pilih Metode Pembayaran</h3>
+      
+      <div id="payment-methods" class="space-y-3">
+        <label class="flex items-center p-3 border rounded cursor-pointer hover:bg-gray-50">
+          <input type="radio" name="paymentMethod" value="credit-card" class="mr-3" checked>
+          <span>💳 Kartu Kredit / Debit</span>
+        </label>
+        <label class="flex items-center p-3 border rounded cursor-pointer hover:bg-gray-50">
+          <input type="radio" name="paymentMethod" value="bank-transfer">
+          <span>🏦 Transfer Bank</span>
+        </label>
+        <label class="flex items-center p-3 border rounded cursor-pointer hover:bg-gray-50">
+          <input type="radio" name="paymentMethod" value="e-wallet">
+          <span>📱 E-Wallet (GoPay, OVO, DANA)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="flex gap-3">
+      <button id="pay-btn" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+        Lanjutkan Pembayaran
+      </button>
+      <a href="/my-bookings" class="flex-1 px-4 py-2 border border-gray-300 rounded text-center hover:bg-gray-50">
+        Kembali
+      </a>
+    </div>
+
+    <script>
+      document.getElementById('pay-btn').addEventListener('click', async function() {
+        const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+        this.disabled = true;
+        this.textContent = 'Memproses...';
+
+        try {
+          const response = await fetch('/process-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              bookingId: <%= booking.id %>,
+              paymentMethod: paymentMethod
+            })
+          });
+
+          const data = await response.json();
+          
+          if (data.success) {
+            alert('Pembayaran berhasil! Pesanan Anda telah dikonfirmasi.');
+            window.location.href = '/my-bookings';
+          } else {
+            alert('Pembayaran gagal: ' + data.message);
+            this.disabled = false;
+            this.textContent = 'Lanjutkan Pembayaran';
+          }
+        } catch (err) {
+          alert('Terjadi kesalahan: ' + err.message);
+          this.disabled = false;
+          this.textContent = 'Lanjutkan Pembayaran';
+        }
+      });
+    </script>
+  <% } else if (booking.paymentStatus === 'completed') { %>
+    <div class="bg-green-50 p-4 rounded mb-6">
+      <p class="text-green-800">
+        ✓ Pembayaran Anda telah berhasil! ID Transaksi: <strong><%= booking.transactionId %></strong>
+      </p>
+    </div>
+    <a href="/my-bookings" class="px-4 py-2 bg-blue-600 text-white rounded">Kembali ke Pesanan Saya</a>
+  <% } else { %>
+    <div class="bg-red-50 p-4 rounded mb-6">
+      <p class="text-red-800">
+        ✗ Pembayaran gagal. Silahkan coba lagi atau hubungi customer service.
+      </p>
+    </div>
+    <div class="flex gap-3">
+      <button id="retry-btn" class="px-4 py-2 bg-blue-600 text-white rounded">Coba Lagi</button>
+      <a href="/my-bookings" class="px-4 py-2 border border-gray-300 rounded text-center hover:bg-gray-50">Kembali</a>
+    </div>
+    <script>
+      document.getElementById('retry-btn').addEventListener('click', function() {
+        window.location.href = '/payment/<%= booking.id %>';
+      });
+    </script>
+  <% } %>
+</div>
+
+<%- include('../layout/footer') %>

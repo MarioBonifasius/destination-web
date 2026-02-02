@@ -1,0 +1,30 @@
+<%- include('../layout/header', { user }) %>
+
+<h2>Dashboard Admin</h2>
+
+<a href="/admin/add">+ Tambah Destinasi</a>
+
+<table>
+  <tr>
+    <th>Nama</th>
+    <th>Lokasi</th>
+    <th>Harga</th>
+    <th>Aksi</th>
+  </tr>
+
+  <% destinations.forEach(d => { %>
+    <tr>
+      <td><%= d.name %></td>
+      <td><%= d.location %></td>
+      <td>Rp <%= d.price %></td>
+      <td>
+        <a href="/admin/edit/<%= d.id %>">Edit</a> |
+        <form action="/admin/delete/<%= d.id %>" method="POST" style="display:inline">
+          <button>Hapus</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../layout/footer') %>

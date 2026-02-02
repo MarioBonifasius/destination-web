@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Web Pariwisata</title>
+  <style>
+    body { font-family: Arial; margin: 40px }
+    nav a { margin-right: 15px }
+    table { border-collapse: collapse; width: 100% }
+    td, th { border: 1px solid #ccc; padding: 8px }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/">Home</a>
+  <% if (user && user.role === 'admin') { %>
+    <a href="/admin">Admin</a>
+    <a href="/admin/bookings">Booking</a>
+  <% } %>
+  <a href="/logout">Logout</a>
+</nav>
+<hr>

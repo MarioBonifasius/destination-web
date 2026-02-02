@@ -1,0 +1,13 @@
+<%- include('../layout/header', { user }) %>
+
+<h2>Tambah Destinasi</h2>
+
+<form action="/admin/destination" method="POST">
+  <input name="name" placeholder="Nama"><br><br>
+  <input name="location" placeholder="Lokasi"><br><br>
+  <input name="price" type="number" placeholder="Harga"><br><br>
+  <textarea name="description" placeholder="Deskripsi"></textarea><br><br>
+  <button>Simpan</button>
+</form>
+
+<%- include('../layout/footer') %>

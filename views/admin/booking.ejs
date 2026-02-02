@@ -1,0 +1,25 @@
+<%- include('../layout/header', { user }) %>
+
+<h2>Semua Pesanan</h2>
+
+<table>
+  <tr>
+    <th>User</th>
+    <th>Destinasi</th>
+    <th>Lokasi</th>
+    <th>Harga</th>
+    <th>Status</th>
+  </tr>
+
+  <% bookings.forEach(b => { %>
+    <tr>
+      <td><%= b.User.name %></td>
+      <td><%= b.Destination.name %></td>
+      <td><%= b.Destination.location %></td>
+      <td>Rp <%= b.Destination.price %></td>
+      <td><%= b.status %></td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../layout/footer') %>

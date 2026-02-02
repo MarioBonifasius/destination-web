@@ -1,0 +1,21 @@
+<%- include('../layout/header', { user }) %>
+
+<h2>Daftar Destinasi Wisata</h2>
+
+<% destinations.forEach(d => { %>
+  <div>
+    <h3><%= d.name %></h3>
+    <p>Lokasi: <%= d.location %></p>
+    <p>Harga: Rp <%= d.price %></p>
+    <p><%= d.description %></p>
+
+    <form action="/book/<%= d.id %>" method="POST">
+      <button>Pesan</button>
+    </form>
+  </div>
+  <hr>
+<% }) %>
+
+<a href="/my-bookings">Lihat Pesanan Saya</a>
+
+<%- include('../layout/footer') %>

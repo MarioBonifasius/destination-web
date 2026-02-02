@@ -1,0 +1,29 @@
+<%- include('../layout/header', { user }) %>
+
+<h2>Pesanan Saya</h2>
+
+<table>
+  <tr>
+    <th>Destinasi</th>
+    <th>Lokasi</th>
+    <th>Harga</th>
+    <th>Status</th>
+    <th>Aksi</th>
+  </tr>
+
+  <% bookings.forEach(b => { %>
+    <tr>
+      <td><%= b.Destination.name %></td>
+      <td><%= b.Destination.location %></td>
+      <td>Rp <%= b.Destination.price %></td>
+      <td><%= b.status %></td>
+      <td>
+        <form action="/cancel/<%= b.id %>" method="POST">
+          <button>Batal</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../layout/footer') %>

@@ -1,30 +1,36 @@
 <%- include('../layout/header', { user }) %>
 
-<h2>Dashboard Admin</h2>
+<div class="flex justify-between items-center mb-6">
+  <h2 class="text-2xl font-semibold">Dashboard Admin</h2>
+  <a href="/admin/add" class="px-4 py-2 bg-green-600 text-white rounded">+ Tambah Destinasi</a>
+</div>
 
-<a href="/admin/add">+ Tambah Destinasi</a>
-
-<table>
-  <tr>
-    <th>Nama</th>
-    <th>Lokasi</th>
-    <th>Harga</th>
-    <th>Aksi</th>
-  </tr>
-
-  <% destinations.forEach(d => { %>
-    <tr>
-      <td><%= d.name %></td>
-      <td><%= d.location %></td>
-      <td>Rp <%= d.price %></td>
-      <td>
-        <a href="/admin/edit/<%= d.id %>">Edit</a> |
-        <form action="/admin/delete/<%= d.id %>" method="POST" style="display:inline">
-          <button>Hapus</button>
-        </form>
-      </td>
-    </tr>
-  <% }) %>
-</table>
+<div class="bg-white rounded shadow overflow-hidden">
+  <table class="w-full">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="px-4 py-2 text-left">Nama</th>
+        <th class="px-4 py-2 text-left">Lokasi</th>
+        <th class="px-4 py-2 text-left">Harga</th>
+        <th class="px-4 py-2 text-left">Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% destinations.forEach(d => { %>
+        <tr class="border-t hover:bg-gray-50">
+          <td class="px-4 py-2"><%= d.name %></td>
+          <td class="px-4 py-2"><%= d.location %></td>
+          <td class="px-4 py-2">Rp <%= d.price %></td>
+          <td class="px-4 py-2 space-x-2">
+            <a href="/admin/edit/<%= d.id %>" class="text-blue-600 hover:underline">Edit</a>
+            <form action="/admin/delete/<%= d.id %>" method="POST" style="display:inline" onsubmit="return confirm('Hapus destinasi ini?')">
+              <button class="text-red-600 hover:underline">Hapus</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
 
 <%- include('../layout/footer') %>

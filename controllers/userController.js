@@ -2,7 +2,7 @@ const { Destination, Booking } = require('../models');
 
 exports.home = async (req, res) => {
   const destinations = await Destination.findAll();
-  res.render('user/home', { destinations });
+  res.render('user/home', { destinations, user: req.session.user });
 };
 
 exports.book = async (req, res) => {

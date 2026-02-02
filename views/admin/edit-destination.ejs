@@ -1,13 +1,15 @@
 <%- include('../layout/header', { user }) %>
 
-<h2>Edit Destinasi</h2>
+<div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+  <h2 class="text-2xl font-semibold mb-6">Edit Destinasi</h2>
 
-<form action="/admin/update/<%= destination.id %>" method="POST">
-  <input name="name" value="<%= destination.name %>"><br><br>
-  <input name="location" value="<%= destination.location %>"><br><br>
-  <input name="price" value="<%= destination.price %>"><br><br>
-  <textarea name="description"><%= destination.description %></textarea><br><br>
-  <button>Update</button>
-</form>
+  <form action="/admin/update/<%= destination.id %>" method="POST" class="space-y-4">
+    <input class="w-full px-3 py-2 border rounded" name="name" value="<%= destination.name %>" required>
+    <input class="w-full px-3 py-2 border rounded" name="location" value="<%= destination.location %>" required>
+    <input class="w-full px-3 py-2 border rounded" name="price" type="number" value="<%= destination.price %>" required>
+    <textarea class="w-full px-3 py-2 border rounded" name="description" rows="4" required><%= destination.description %></textarea>
+    <button class="px-4 py-2 bg-blue-600 text-white rounded" type="submit">Update</button>
+  </form>
+</div>
 
 <%- include('../layout/footer') %>

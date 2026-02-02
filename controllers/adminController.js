@@ -2,7 +2,7 @@ const { Destination, Booking, User } = require('../models');
 
 exports.dashboard = async (req, res) => {
   const destinations = await Destination.findAll();
-  res.render('admin/dashboard', { destinations });
+  res.render('admin/dashboard', { destinations, user: req.session.user });
 };
 
 exports.createDestination = async (req, res) => {
@@ -12,7 +12,7 @@ exports.createDestination = async (req, res) => {
 
 exports.bookings = async (req, res) => {
   const bookings = await Booking.findAll({ include: [User, Destination] });
-  res.render('admin/bookings', { bookings });
+  res.render('admin/bookings', { bookings, user: req.session.user });
 };
 exports.updateBookingStatus = async (req, res) => {
   const booking = await Booking.findByPk(req.params.id);
@@ -25,5 +25,5 @@ exports.updateBookingStatus = async (req, res) => {
 
 exports.users = async (req, res) => {
   const users = await User.findAll();
-  res.render('admin/users', { users });
+  res.render('admin/users', { users, user: req.session.user });
 };
